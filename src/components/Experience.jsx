@@ -30,7 +30,7 @@ const Experience = () => {
         {
             title: "Active Trader & Investor",
             company: "Self-Employed",
-            period: "2021 - Present",
+            period: "2023 - Present",
             desc: "Managing personal portfolio across Crypto, Forex, and Capital Markets. Applying technical analysis and risk management strategies."
         }
     ];
