@@ -49,14 +49,14 @@ const Skills = () => {
                             key={index}
                             variants={itemVariants}
                             whileHover={{ y: -5 }}
-                            className="bg-white/60 dark:bg-white/5 backdrop-blur-lg border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-[0_0_30px_rgba(0,0,0,0.3)] hover:border-cyan-400/50 hover:shadow-lg dark:hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] transition-all duration-300 p-8 rounded-3xl group"
+                            className="bg-white/60 dark:bg-white/5 backdrop-blur-lg border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-[0_0_30px_rgba(0,0,0,0.3)] md:hover:border-cyan-400/50 md:hover:shadow-lg dark:md:hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] transition-all duration-300 p-8 rounded-3xl group"
                         >
                             <h3 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-purple-600 dark:from-cyan-400 dark:to-purple-500 mb-8 text-center group-hover:scale-105 transition-transform">{skillGroup.category}</h3>
                             <div className="flex flex-wrap justify-center gap-3">
                                 {skillGroup.items.map((item, idx) => (
                                     <span
                                         key={idx}
-                                        className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-xl text-gray-700 dark:text-slate-300 text-sm font-medium border border-gray-200 dark:border-white/10 hover:border-cyan-400/50 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-400/10 transition-all cursor-default font-mono"
+                                        className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-xl text-gray-700 dark:text-slate-300 text-sm font-medium border border-gray-200 dark:border-white/10 md:hover:border-cyan-400/50 md:hover:text-cyan-600 dark:md:hover:text-cyan-400 md:hover:bg-cyan-50 dark:md:hover:bg-cyan-400/10 transition-all cursor-default font-mono"
                                     >
                                         {item}
                                     </span>

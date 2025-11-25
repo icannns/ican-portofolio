@@ -63,7 +63,7 @@ const Experience = () => {
 
                             <motion.div
                                 whileHover={{ y: -5 }}
-                                className="bg-white/60 dark:bg-white/5 backdrop-blur-lg border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-[0_0_30px_rgba(0,0,0,0.3)] hover:border-cyan-400/50 hover:shadow-lg dark:hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] transition-all duration-300 p-8 rounded-3xl ml-6"
+                                className="bg-white/60 dark:bg-white/5 backdrop-blur-lg border border-gray-200 dark:border-white/10 shadow-sm dark:shadow-[0_0_30px_rgba(0,0,0,0.3)] md:hover:border-cyan-400/50 md:hover:shadow-lg dark:md:hover:shadow-[0_0_30px_rgba(34,211,238,0.1)] transition-all duration-300 p-8 rounded-3xl ml-6"
                             >
                                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
                                     <div>

@@ -35,7 +35,7 @@ const Hero = () => {
         },
     };
 
-    // Floating Icon Animation
+    // Floating Icon Animation - Desktop Only
     const floatingIconVariants = {
         animate: {
             y: [0, -15, 0],
@@ -45,10 +45,11 @@ const Hero = () => {
                 repeat: Infinity,
                 ease: "easeInOut"
             }
-        }
+        },
+        initial: { y: 0, rotate: 0 }
     };
 
-    // Hologram Card Animation
+    // Hologram Card Animation - Desktop Only
     const hologramVariants = {
         animate: (custom) => ({
             y: [0, -10, 0],
@@ -57,7 +58,8 @@ const Hero = () => {
                 repeat: Infinity,
                 ease: "easeInOut"
             }
-        })
+        }),
+        initial: { y: 0 }
     };
 
     return (
@@ -200,9 +202,10 @@ const Hero = () => {
                         <div className="relative w-64 h-64 md:w-[420px] md:h-[420px] max-w-[280px] md:max-w-none mx-auto">
                             {/* Soft Glow Behind Image - Adaptive */}
                             <motion.div
-                                animate={{ opacity: [0.4, 0.7, 0.4], scale: [1, 1.05, 1] }}
+                                animate={{ opacity: [0.4, 0.7, 0.4] }}
                                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute inset-0 bg-gradient-to-tr from-sky-300/40 to-blue-400/40 dark:from-cyan-500/30 dark:to-purple-600/30 rounded-full blur-[60px] -z-10"
+                                className="absolute inset-0 bg-gradient-to-tr from-sky-300/40 to-blue-400/40 dark:from-cyan-500/30 dark:to-purple-600/30 rounded-full blur-[40px] md:blur-[60px] -z-10"
+                                style={{ willChange: 'opacity' }}
                             />
 
                             {/* Main Image */}

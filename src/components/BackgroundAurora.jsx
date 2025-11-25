@@ -3,15 +3,33 @@ import { motion } from 'framer-motion';
 
 const BackgroundAurora = () => {
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
-        const handleMouseMove = (e) => {
-            setMousePosition({ x: e.clientX, y: e.clientY });
+        // Detect if device is mobile/touch device
+        const checkMobile = () => {
+            setIsMobile('ontouchstart' in window || navigator.maxTouchPoints > 0);
         };
+        checkMobile();
 
-        window.addEventListener('mousemove', handleMouseMove);
-        return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
+        // Only enable mouse tracking on desktop
+        if (!isMobile) {
+            let rafId = null;
+            const handleMouseMove = (e) => {
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    setMousePosition({ x: e.clientX, y: e.clientY });
+                    rafId = null;
+                });
+            };
+
+            window.addEventListener('mousemove', handleMouseMove, { passive: true });
+            return () => {
+                window.removeEventListener('mousemove', handleMouseMove);
+                if (rafId) cancelAnimationFrame(rafId);
+            };
+        }
+    }, [isMobile]);
 
     return (
         <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
@@ -21,7 +39,7 @@ const BackgroundAurora = () => {
             {/* Light Mode Background Base */}
             <div className="absolute inset-0 bg-gray-50 dark:hidden block"></div>
 
-            {/* Animated Blobs */}
+            {/* Animated Blobs - Optimized for Mobile */}
             <motion.div
                 animate={{
                     x: [0, 100, 0],
@@ -33,7 +51,8 @@ const BackgroundAurora = () => {
                     repeat: Infinity,
                     ease: "easeInOut"
                 }}
-                className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-500/20 dark:bg-cyan-500/20 rounded-full blur-[100px] mix-blend-screen dark:mix-blend-screen"
+                className="absolute top-[-10%] left-[-10%] w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-cyan-500/20 dark:bg-cyan-500/20 rounded-full blur-[60px] md:blur-[100px] mix-blend-screen dark:mix-blend-screen"
+                style={{ willChange: 'transform' }}
             />
 
             <motion.div
@@ -48,7 +67,8 @@ const BackgroundAurora = () => {
                     ease: "easeInOut",
                     delay: 2
                 }}
-                className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-purple-500/20 dark:bg-purple-600/20 rounded-full blur-[120px] mix-blend-screen dark:mix-blend-screen"
+                className="absolute top-[20%] right-[-10%] w-[350px] h-[350px] md:w-[600px] md:h-[600px] bg-purple-500/20 dark:bg-purple-600/20 rounded-full blur-[70px] md:blur-[120px] mix-blend-screen dark:mix-blend-screen"
+                style={{ willChange: 'transform' }}
             />
 
             <motion.div
@@ -63,24 +83,31 @@ const BackgroundAurora = () => {
                     ease: "easeInOut",
                     delay: 5
                 }}
-                className="absolute bottom-[-10%] left-[20%] w-[400px] h-[400px] bg-blue-500/20 dark:bg-blue-600/20 rounded-full blur-[90px] mix-blend-screen dark:mix-blend-screen"
+                className="absolute bottom-[-10%] left-[20%] w-[250px] h-[250px] md:w-[400px] md:h-[400px] bg-blue-500/20 dark:bg-blue-600/20 rounded-full blur-[50px] md:blur-[90px] mix-blend-screen dark:mix-blend-screen"
+                style={{ willChange: 'transform' }}
             />
 
-            {/* Mouse Spotlight */}
-            <div
-                className="absolute inset-0 transition-opacity duration-300"
-                style={{
-                    background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
-                }}
-            />
+            {/* Mouse Spotlight - Desktop Only */}
+            {!isMobile && (
+                <>
+                    <div
+                        className="absolute inset-0 transition-opacity duration-300 hidden md:block"
+                        style={{
+                            background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
+                            willChange: 'background',
+                        }}
+                    />
 
-            {/* Light Mode Specific Spotlight (Subtler) */}
-            <div
-                className="absolute inset-0 dark:hidden transition-opacity duration-300"
-                style={{
-                    background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(56, 189, 248, 0.1), transparent 80%)`,
-                }}
-            />
+                    {/* Light Mode Specific Spotlight (Subtler) */}
+                    <div
+                        className="absolute inset-0 dark:hidden transition-opacity duration-300 hidden md:block"
+                        style={{
+                            background: `radial-gradient(600px at ${mousePosition.x}px ${mousePosition.y}px, rgba(56, 189, 248, 0.1), transparent 80%)`,
+                            willChange: 'background',
+                        }}
+                    />
+                </>
+            )}
         </div>
     );
 };
